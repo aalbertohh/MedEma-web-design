@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaMea - Pagina Pacient Oliver</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="patient-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="body_wrapper">
+        <!-- Header Navigation -->
+        <nav id="header" class="nav_bar">
+            <div class="logo">
+                <span class="logo-text">🌟 FormaMea</span>
+            </div>
+            <ul class="nav_menu">
+                <li><a href="index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="parents-guide.html" class="nav-link">📘 Ghid FormaMea</a></li>
+                <li><a href="daily-log.html" class="nav-link">🗓️ Daily Log</a></li>
+                <li><a href="patient.html" class="nav-link">🏥 Pagina pacient</a></li>
+                <li><a href="edit-patient.html" class="nav-link">✏️ Editare pacient</a></li>
+                <li><a href="#" class="nav-link">📞 Contact</a></li>
+                <li><a href="#" class="nav-link">⚙️ Configurare</a></li>
+                <li><a href="#" class="nav-link">👨‍💼 Admin</a></li>
+                <li><a href="#" class="nav-link logout">🚪 Logout</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main_content_area">
+            <div id="patient_details_panel" class="panel patient-panel">
+                <div class="panel_header patient-header">
+                    <div class="welcome-section">
+                        <h1 id="welcome_message">👋 Oliver :: Bine ai venit!</h1>
+                        <div id="data_count" class="data-count-badge">
+                            <span class="count-icon">📊</span>
+                            <span class="count-text">ai deja 4 date</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BMI Evolution Section -->
+                <section id="bmi_evolution_section" class="chart-section">
+                    <div class="section-header">
+                        <h2 class="section-title">📈 Evoluția BMI până la data: 2025-08-28 15:52:07</h2>
+                        <div class="chart-decoration">🎯</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bmi_chart" class="bmi-chart"></canvas>
+                        <div class="chart-info">
+                            <div class="chart-label">BMI Evolution</div>
+                            <div class="chart-value">18.31</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Current Values Section -->
+                <section id="current_values_section" class="values-section">
+                    <div class="section-header">
+                        <h2 class="section-title">📊 Valorile la data: 2025-08-28 15:52:07</h2>
+                        <div class="section-decoration">⚖️</div>
+                    </div>
+                    
+                    <!-- Scale Bar -->
+                    <div class="scale-container">
+                        <div class="scale-bar">
+                            <div class="scale-labels">
+                                <span>0</span>
+                                <span>5</span>
+                                <span>10</span>
+                                <span>15</span>
+                                <span>20</span>
+                                <span>25</span>
+                                <span>30</span>
+                                <span>35</span>
+                                <span>40</span>
+                                <span>45</span>
+                                <span>50</span>
+                            </div>
+                            <div class="scale-gradient"></div>
+                            <div class="current-marker" style="left: 36.6%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Display Row -->
+                    <div class="data_display_row">
+                        <div id="bmi_current" class="data-item bmi-item">
+                            <div class="data-icon">📏</div>
+                            <div class="data-label">BMI</div>
+                            <div class="data-value">18.31</div>
+                        </div>
+                        <div id="p_value" class="data-item p-item">
+                            <div class="data-icon">📊</div>
+                            <div class="data-label">P</div>
+                            <div class="data-value">85</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weight Data -->
+                    <div class="weight_data">
+                        <div class="weight-item">
+                            <span class="weight-icon">⚖️</span>
+                            <span id="current_weight" class="weight-value">Greutate: 30.00kg</span>
+                        </div>
+                        <div class="weight-status">
+                            <span class="status-icon">✅</span>
+                            <span id="normal_weight" class="status-text">Greutate normală</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Weight Range -->
+                    <div class="weight_range">
+                        <div class="range-item min-range">
+                            <span class="range-icon">📉</span>
+                            <span id="min_weight" class="range-text">Gr_min: 23.03kg</span>
+                        </div>
+                        <div class="range-item max-range">
+                            <span class="range-icon">📈</span>
+                            <span id="max_weight" class="range-text">Gr_max: 31.03kg</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Records History Section -->
+                <section id="records_history_section" class="history-section">
+                    <div class="section-header">
+                        <h2 class="section-title">📋 Înregistrări Istorice</h2>
+                        <div class="section-decoration">📚</div>
+                    </div>
+                    
+                    <div class="records-container">
+                        <!-- Record 1 -->
+                        <div id="record_1" class="record-item yellow-record">
+                            <div class="record-header">
+                                <div class="record-date">
+                                    <span class="date-icon">📅</span>
+                                    <span class="date-text">2025-08-28 15:52:07</span>
+                                </div>
+                                <div class="record-status yellow-status">🟡</div>
+                            </div>
+                            
+                            <div class="user-data">
+                                <div class="user-header">
+                                    <span class="user-icon">👤</span>
+                                    <span class="user-name">Oliver</span>
+                                </div>
+                                <div class="data-details">
+                                    <div class="detail-line">
+                                        <span class="detail-icon">📊</span>
+                                        <span class="detail-text">Date 9 ani - 113 cm - 128 cm - 30.00 Kg - 3.00 l apă</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🔥</span>
+                                        <span class="detail-text">FA = 1.725 BRM = 1056 TDEE = 1822 kcal/zi</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🧪</span>
+                                        <span class="detail-text">Oliver: Test Obez</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-note">
+                                <div class="doctor-header">
+                                    <span class="doctor-icon">👨‍⚕️</span>
+                                    <span class="doctor-label">Medic:</span>
+                                </div>
+                                <span class="doctor-text">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Record 2 -->
+                        <div id="record_2" class="record-item green-record">
+                            <div class="record-header">
+                                <div class="record-date">
+                                    <span class="date-icon">📅</span>
+                                    <span class="date-text">2025-08-28 15:50:34</span>
+                                </div>
+                                <div class="record-status green-status">🟢</div>
+                            </div>
+                            
+                            <div class="user-data">
+                                <div class="user-header">
+                                    <span class="user-icon">👤</span>
+                                    <span class="user-name">Oliver</span>
+                                </div>
+                                <div class="data-details">
+                                    <div class="detail-line">
+                                        <span class="detail-icon">📊</span>
+                                        <span class="detail-text">Date 9 ani - 113 cm - 128 cm - 33.00 Kg - 1.00 l apă</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🔥</span>
+                                        <span class="detail-text">FA = 1.725 BRM = 1087 TDEE = 1892 kcal/zi</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🧪</span>
+                                        <span class="detail-text">Oliver: Test</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-note">
+                                <div class="doctor-header">
+                                    <span class="doctor-icon">👨‍⚕️</span>
+                                    <span class="doctor-label">Medic:</span>
+                                </div>
+                                <span class="doctor-text">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Record 3 -->
+                        <div id="record_3" class="record-item yellow-record">
+                            <div class="record-header">
+                                <div class="record-date">
+                                    <span class="date-icon">📅</span>
+                                    <span class="date-text">2025-08-27 14:30:15</span>
+                                </div>
+                                <div class="record-status yellow-status">🟡</div>
+                            </div>
+                            
+                            <div class="user-data">
+                                <div class="user-header">
+                                    <span class="user-icon">👤</span>
+                                    <span class="user-name">Oliver</span>
+                                </div>
+                                <div class="data-details">
+                                    <div class="detail-line">
+                                        <span class="detail-icon">📊</span>
+                                        <span class="detail-text">Date 9 ani - 112 cm - 127 cm - 29.50 Kg - 2.50 l apă</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🔥</span>
+                                        <span class="detail-text">FA = 1.725 BRM = 1034 TDEE = 1784 kcal/zi</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🧪</span>
+                                        <span class="detail-text">Oliver: Verificare</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-note">
+                                <div class="doctor-header">
+                                    <span class="doctor-icon">👨‍⚕️</span>
+                                    <span class="doctor-label">Medic:</span>
+                                </div>
+                                <span class="doctor-text">Progres bun! Continuă să bei apă.</span>
+                            </div>
+                        </div>
+
+                        <!-- Record 4 -->
+                        <div id="record_4" class="record-item green-record">
+                            <div class="record-header">
+                                <div class="record-date">
+                                    <span class="date-icon">📅</span>
+                                    <span class="date-text">2025-08-26 16:45:22</span>
+                                </div>
+                                <div class="record-status green-status">🟢</div>
+                            </div>
+                            
+                            <div class="user-data">
+                                <div class="user-header">
+                                    <span class="user-icon">👤</span>
+                                    <span class="user-name">Oliver</span>
+                                </div>
+                                <div class="data-details">
+                                    <div class="detail-line">
+                                        <span class="detail-icon">📊</span>
+                                        <span class="detail-text">Date 9 ani - 111 cm - 126 cm - 28.80 Kg - 2.00 l apă</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🔥</span>
+                                        <span class="detail-text">FA = 1.725 BRM = 1012 TDEE = 1746 kcal/zi</span>
+                                    </div>
+                                    <div class="detail-line">
+                                        <span class="detail-icon">🧪</span>
+                                        <span class="detail-text">Oliver: Măsurare inițială</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-note">
+                                <div class="doctor-header">
+                                    <span class="doctor-icon">👨‍⚕️</span>
+                                    <span class="doctor-label">Medic:</span>
+                                </div>
+                                <span class="doctor-text">Excelent start! Să urmărești progresul.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer Panel -->
+                <div class="footer_panel">
+                    <div class="footer-content">
+                        <div class="fruits-decoration">
+                            <span class="fruit">🍎</span>
+                            <span class="fruit">🍌</span>
+                            <span class="fruit">🍊</span>
+                            <span class="fruit">🍇</span>
+                            <span class="fruit">🥕</span>
+                            <span class="fruit">🥬</span>
+                        </div>
+                        <div class="footer-message">
+                            <span class="message-icon">💪</span>
+                            <span class="message-text">Mănâncă sănătos și fii activ!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="config/ai-config.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script src="patient-script.js"></script>
+</body>
+</html>

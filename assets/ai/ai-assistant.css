@@ -1,0 +1,189 @@
+/*
+ * AI Assistant UI Styles
+ * ----------------------
+ * Defines the floating chat bubble and expanded chat panel visuals.
+ * Loaded dynamically by the assistant script to ensure pages get styles
+ * only when the assistant is present.
+ */
+
+/* Mini chat bubble (collapsed state) */
+#bubble_minimizat {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 1000;
+	width: 64px;
+	height: 64px;
+	background-color: #3B82F6;
+	color: #fff;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+	animation: pulse-subtle 2s infinite;
+}
+
+#bubble_minimizat .avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+#bubble_minimizat .avatar img { width: 40px; height: 40px; display: block; }
+
+@keyframes pulse-subtle {
+	0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+	50% { transform: scale(1.06); box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+}
+
+/* Expanded chat container */
+#caseta_chat_extinsa {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	width: 350px;
+	height: 500px;
+	background-color: #FFFFFF;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+	border-radius: 15px;
+	overflow: hidden;
+	z-index: 1001;
+	display: none;
+	transform-origin: bottom right;
+	transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+	opacity: 0;
+}
+
+#caseta_chat_extinsa.open {
+	display: flex;
+	flex-direction: column;
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* Header bar */
+.chat_header {
+	background: linear-gradient(135deg, var(--primary-green, #4CAF50), #81C784);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.75rem 1rem;
+	font-weight: 700;
+}
+
+.chat_header .header_left { display: flex; align-items: center; gap: 10px; }
+.chat_header .header_left .avatar {
+	width: 28px; height: 28px; border-radius: 50%; background: #fff; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+}
+.chat_header .header_left .avatar img { width: 26px; height: 26px; display: block; }
+
+.chat_header .close_button {
+	background: rgba(255,255,255,0.2);
+	border: none;
+	color: #fff;
+	font-weight: 800;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+/* Messages area */
+.chat_zona_mesaje {
+	flex: 1;
+	padding: 0.75rem;
+	overflow-y: auto;
+	background: linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%);
+}
+
+/* Message bubbles */
+.bubble {
+	max-width: 80%;
+	padding: 0.5rem 0.75rem;
+	border-radius: 12px;
+	margin: 0.25rem 0;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+	font-family: 'Comic Neue', cursive;
+}
+
+.bubble_user { background-color: #3B82F6; color: #fff; margin-left: auto; }
+.bubble_ai { background-color: #E5E7EB; color: #000; margin-right: auto; }
+
+/* Typing indicator */
+.typing_dots { display: inline-block; }
+.typing_dots span {
+	display: inline-block;
+	width: 6px; height: 6px; margin: 0 2px; border-radius: 50%;
+	background: #9AA0A6; opacity: 0.6; animation: bounce 1.2s infinite;
+}
+.typing_dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing_dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+
+/* Input row */
+.input_bar {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-top: 2px solid #e5e7eb;
+	background: #fff;
+}
+
+#mesaj_input {
+	flex-grow: 1;
+	padding: 0.6rem 0.75rem;
+	border: 2px solid #ced4da;
+	border-radius: 10px;
+	outline: none;
+	font-family: 'Comic Neue', cursive;
+}
+
+#send_button {
+	background-color: #3B82F6;
+	color: #fff;
+	border: none;
+	border-radius: 10px;
+	padding: 0.55rem 0.9rem;
+	cursor: pointer;
+	font-weight: 700;
+}
+
+#send_button:hover { background-color: #2563EB; }
+
+/* Mobile tweaks */
+@media (max-width: 420px) {
+	#caseta_chat_extinsa { width: calc(100% - 24px); height: 60vh; right: 12px; }
+}
+
+/* Nudges (periodic attention grabber) */
+.sano_nudge {
+	position: fixed;
+	bottom: 96px;
+	right: 20px;
+	background: #ffffff;
+	color: #111827;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+	padding: 8px 12px;
+	font-family: 'Comic Neue', cursive;
+	font-weight: 700;
+	max-width: 240px;
+	border: 2px solid #e5e7eb;
+	transform: translateY(10px);
+	opacity: 0;
+	transition: opacity .25s ease, transform .25s ease;
+	z-index: 1002;
+}
+.sano_nudge.show { opacity: 1; transform: translateY(0); }
+.sano_nudge .emoji { margin-right: 6px; }
+
+

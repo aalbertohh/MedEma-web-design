@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaMea - MedEma</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="body_wrapper">
+        <!-- Header Navigation -->
+        <nav id="header" class="nav_bar">
+            <div class="logo">
+                <span class="logo-text">🌟 FormaMea</span>
+            </div>
+            <ul class="nav_menu">
+                <li><a href="index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="parents-guide.html" class="nav-link">📘 Ghid FormaMea</a></li>
+                <li><a href="daily-log.html" class="nav-link">🗓️ Daily Log</a></li>
+                <li><a href="patient.html" class="nav-link">🏥 Pagina pacient</a></li>
+                <li><a href="edit-patient.html" class="nav-link">✏️ Editare pacient</a></li>
+                <li><a href="#" class="nav-link">📞 Contact</a></li>
+                <li><a href="#" class="nav-link">⚙️ Configurare</a></li>
+                <li><a href="#" class="nav-link">👨‍💼 Admin</a></li>
+                <li><a href="#" class="nav-link logout">🚪 Logout</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main_content_area">
+            <div id="patients_panel" class="panel">
+                <div class="panel_header">
+                    <div class="summary_details">
+                        <span class="summary-item">➕ Adaug pacienți</span>
+                        <span class="summary-item">🏥 MedEma</span>
+                        <span class="summary-item">👥 Ema are 7 pacienți</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="patients_table" class="data_table">
+                        <thead>
+                            <tr>
+                                <th class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn folder-btn" title="Folder">📁</button>
+                                        <button class="icon-btn add-btn" title="Adaugă">➕</button>
+                                    </div>
+                                </th>
+                                <th id="nume_prenume_header">👤 Nume Prenume</th>
+                                <th id="link_header">🔗 Link</th>
+                                <th id="loc_header">📍 Loc</th>
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Burlacu Oliver</td>
+                                <td class="patient-link">
+                                    <a href="https://webtech.umfst.ro/medernal/welcome.php?cod=26957&uid=51&age=1692&dn=Oliver" target="_blank" class="patient-link-btn">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">-</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Popescu Maria</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">Cluj-Napoca</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Ionescu Alex</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">București</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Dumitrescu Ana</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">Timișoara</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Stoica David</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">Iași</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Marin Elena</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">Constanța</td>
+                            </tr>
+                            <tr class="patient-row">
+                                <td class="icon_column">
+                                    <div class="action-icons">
+                                        <button class="icon-btn edit-btn" title="Editează">✏️</button>
+                                        <button class="icon-btn delete-btn" title="Șterge">🗑️</button>
+                                        <button class="icon-btn search-btn" title="Caută">🔍</button>
+                                    </div>
+                                </td>
+                                <td class="patient-name">Radu Mihai</td>
+                                <td class="patient-link">
+                                    <a href="#" target="_blank">
+                                        🔗 Link pacient
+                                    </a>
+                                </td>
+                                <td class="patient-location">Brașov</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="config/ai-config.js"></script>
+    <script src="ai-assistant.js"></script>
+</body>
+</html>
+

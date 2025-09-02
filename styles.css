@@ -1,0 +1,544 @@
+/* Reset și variabile CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #4CAF50;
+    --light-green: #81C784;
+    --dark-green: #2E7D32;
+    --accent-blue: #2196F3;
+    --accent-orange: #FF9800;
+    --accent-pink: #E91E63;
+    --accent-purple: #9C27B0;
+    --background-light: #F8F9FA;
+    --background-white: #FFFFFF;
+    --text-dark: #2C3E50;
+    --text-light: #6C757D;
+    --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-medium: 0 4px 20px rgba(0,0,0,0.15);
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+}
+
+/* Fonturi pentru copii */
+body {
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #E8F5E8 0%, #F0F8F0 50%, #E8F5E8 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Container principal */
+#body_wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #E8F5E8 0%, #F0F8F0 50%, #E8F5E8 100%);
+    position: relative;
+}
+
+/* Animație de fundal cu forme geometrice */
+#body_wrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 152, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Header Navigation */
+.nav_bar {
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-medium);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.nav_menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-small);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Removed shimmer sweep to avoid flicker on hover */
+.nav-link::before { display: none; }
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.nav-link.logout {
+    background: var(--accent-pink);
+    border-radius: 20px;
+}
+
+.nav-link.logout:hover {
+    background: #C2185B;
+    transform: scale(1.05);
+}
+
+/* Mobile menu toggle */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Main Content */
+#main_content_area {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Panel */
+.panel {
+    background: var(--background-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+    border: 3px solid var(--light-green);
+    position: relative;
+}
+
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange), var(--accent-pink), var(--accent-purple));
+}
+
+.panel_header {
+    background: linear-gradient(135deg, var(--light-green) 0%, var(--primary-green) 100%);
+    padding: 1.5rem 2rem;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#panel_title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin: 0;
+}
+
+.summary_details {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.summary-item {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    padding: 1rem;
+}
+
+/* Data Table */
+.data_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+.data_table thead {
+    background: linear-gradient(135deg, #B2D4B2 0%, #A5D6A7 100%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data_table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    border-bottom: 3px solid var(--primary-green);
+    position: relative;
+}
+
+.data_table th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+}
+
+.data_table td {
+    padding: 1rem;
+    border-bottom: 1px solid #E0E0E0;
+    vertical-align: middle;
+}
+
+.data_table tr {
+    transition: all 0.3s ease;
+}
+
+.data_table tr:nth-child(even) {
+    background: linear-gradient(135deg, #F8F9FA 0%, #F0F8F0 100%);
+}
+
+.data_table tr:nth-child(odd) {
+    background: white;
+}
+
+.data_table tr:hover {
+    background: linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%);
+    transform: translateX(5px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Action Icons */
+.action-icons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.icon-btn:hover {
+    transform: scale(1.2);
+    background: rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.search-btn:hover {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.add-btn:hover {
+    background: var(--primary-green);
+    color: white;
+}
+
+.folder-btn:hover {
+    background: var(--accent-orange);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.delete-btn:hover {
+    background: var(--accent-pink);
+    color: white;
+}
+
+/* Patient Info */
+.patient-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.patient-link a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.patient-link a:hover {
+    color: var(--dark-green);
+    transform: translateX(3px);
+}
+
+.patient-link-btn {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(76, 175, 80, 0.1));
+    border: 2px solid transparent;
+}
+
+.patient-link-btn:hover {
+    color: var(--dark-green);
+    transform: translateX(3px) scale(1.05);
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(76, 175, 80, 0.2));
+    border-color: var(--primary-green);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.patient-location {
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav_bar {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav_menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        display: none;
+    }
+    
+    .nav_menu.active {
+        display: flex;
+    }
+    
+    .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    #main_content_area {
+        padding: 1rem;
+    }
+    
+    .panel_header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    #panel_title {
+        font-size: 2rem;
+    }
+    
+    .summary_details {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .data_table {
+        font-size: 0.9rem;
+    }
+    
+    .data_table th,
+    .data_table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .action-icons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .icon-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav_bar {
+        padding: 0.5rem;
+    }
+    
+    .logo-text {
+        font-size: 1.2rem;
+    }
+    
+    #main_content_area {
+        padding: 0.5rem;
+    }
+    
+    .panel_header {
+        padding: 1rem;
+    }
+    
+    #panel_title {
+        font-size: 1.5rem;
+    }
+    
+    .data_table th,
+    .data_table td {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.8rem;
+    }
+    
+    .patient-link a {
+        font-size: 0.8rem;
+    }
+    
+    .icon-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animații suplimentare */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.patient-row {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.patient-row:nth-child(1) { animation-delay: 0.1s; }
+.patient-row:nth-child(2) { animation-delay: 0.2s; }
+.patient-row:nth-child(3) { animation-delay: 0.3s; }
+.patient-row:nth-child(4) { animation-delay: 0.4s; }
+.patient-row:nth-child(5) { animation-delay: 0.5s; }
+.patient-row:nth-child(6) { animation-delay: 0.6s; }
+.patient-row:nth-child(7) { animation-delay: 0.7s; }
+
+/* Efecte hover pentru elemente interactive */
+.summary-item:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.3);
+}
+
+/* Scrollbar personalizat */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-blue));
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, var(--dark-green), var(--accent-blue));
+}
+

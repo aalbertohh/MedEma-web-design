@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FormaMea - Daily Log</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="daily-log-styles.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div id="body_wrapper">
+		<!-- Header Navigation -->
+		<nav id="header" class="nav_bar">
+			<div class="logo">
+				<span class="logo-text">🌟 FormaMea</span>
+			</div>
+			<ul class="nav_menu">
+				<li><a href="index.html" class="nav-link">🏠 Home</a></li>
+				<li><a href="parents-guide.html" class="nav-link">📘 Ghid FormaMea</a></li>
+				<li><a href="patient.html" class="nav-link">🏥 Pagina pacient</a></li>
+				<li><a href="edit-patient.html" class="nav-link">✏️ Editare pacient</a></li>
+				<li><a href="daily-log.html" class="nav-link">🗓️ Daily Log</a></li>
+				<li><a href="#" class="nav-link">📞 Contact</a></li>
+				<li><a href="#" class="nav-link">⚙️ Configurare</a></li>
+				<li><a href="#" class="nav-link">👨‍💼 Admin</a></li>
+				<li><a href="#" class="nav-link logout">🚪 Logout</a></li>
+			</ul>
+			<div class="mobile-menu-toggle">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</nav>
+
+		<!-- Main Content Area -->
+		<main id="main_content_area" class="dailylog-main">
+			<div id="daily_log_card" class="card">
+				<h2 class="form_title">🗓️ Introducere date zilnice</h2>
+				<form id="daily_log_form" class="daily-form">
+					<label class="form-field">
+						<span class="label-text">Greutate (kg)</span>
+						<input id="greutate_input" type="number" step="0.1" placeholder="ex: 30.0" />
+					</label>
+					<label class="form-field">
+						<span class="label-text">Calorii (kcal)</span>
+						<input id="calorii_input" type="number" step="1" placeholder="ex: 1800" />
+					</label>
+					<div class="form-field">
+						<span class="label-text">Încarcă poză cu mâncare</span>
+						<input id="poza_mancare_upload" type="file" accept="image/*" />
+						<div class="image-preview" id="image_preview" aria-label="previzualizare imagine"></div>
+					</div>
+					<label class="form-field">
+						<span class="label-text">Alte note zilnice</span>
+						<textarea id="alte_note_textarea" rows="4" placeholder="Cum te-ai simțit azi? Ce ai mâncat?" ></textarea>
+					</label>
+					<div class="form-actions">
+						<button type="submit" class="save_button">💾 Save</button>
+						<a href="index.html" class="secondary_button">⬅️ Înapoi</a>
+					</div>
+				</form>
+			</div>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+	<script src="config/ai-config.js"></script>
+	<script src="ai-assistant.js"></script>
+	<script src="daily-log-script.js"></script>
+</body>
+</html>
+

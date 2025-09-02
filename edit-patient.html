@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FormaMea - Editare Pacient</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="edit-patient-styles.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div id="body_wrapper">
+		<!-- Header Navigation -->
+		<nav id="header" class="nav_bar">
+			<div class="logo">
+				<span class="logo-text">🌟 FormaMea</span>
+			</div>
+			<ul class="nav_menu">
+				<li><a href="index.html" class="nav-link">🏠 Home</a></li>
+				<li><a href="parents-guide.html" class="nav-link">📘 Ghid FormaMea</a></li>
+				<li><a href="daily-log.html" class="nav-link">🗓️ Daily Log</a></li>
+				<li><a href="patient.html" class="nav-link">🏥 Pagina pacient</a></li>
+				<li><a href="edit-patient.html" class="nav-link">✏️ Editare pacient</a></li>
+				<li><a href="#" class="nav-link">📞 Contact</a></li>
+				<li><a href="#" class="nav-link">⚙️ Configurare</a></li>
+				<li><a href="#" class="nav-link">👨‍💼 Admin</a></li>
+				<li><a href="#" class="nav-link logout">🚪 Logout</a></li>
+			</ul>
+			<div class="mobile-menu-toggle">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</nav>
+
+		<!-- Main Content Area -->
+		<main id="main_content_area">
+			<h2 class="page_title">✏️ Editare date pacienți:</h2>
+
+			<form id="edit_patient_form" class="edit-form">
+				<!-- Secțiune Date Personale -->
+				<section class="section-card">
+					<h3 class="section-title">🧒 Date personale</h3>
+					<div class="form-grid">
+						<label class="form-field required">
+							<span class="label-text">* Nume:</span>
+							<input type="text" name="last_name" value="Mogheri" required />
+						</label>
+						<label class="form-field required">
+							<span class="label-text">* Prenume:</span>
+							<input type="text" name="first_name" value="Timi" required />
+						</label>
+						<label class="form-field required">
+							<span class="label-text">* Data nașterii:</span>
+							<input type="date" name="birth_date" value="2006-03-27" required />
+						</label>
+						
+						<!-- Sex -->
+						<fieldset class="form-field required fieldset">
+							<legend class="label-text">* Sex:</legend>
+							<div class="radio-group">
+								<label><input type="radio" name="sex" value="Masculin" checked /> Masculin</label>
+								<label><input type="radio" name="sex" value="Feminin" /> Feminin</label>
+							</div>
+						</fieldset>
+
+						<!-- Factor activitate -->
+						<fieldset class="form-field required fieldset">
+							<legend class="label-text">* Factor de activitate</legend>
+							<div class="radio-chips">
+								<label class="chip"><input type="radio" name="activity" value="Sedentar" /> Sedentar</label>
+								<label class="chip"><input type="radio" name="activity" value="Ușor activ" /> Ușor activ</label>
+								<label class="chip"><input type="radio" name="activity" value="Moderat activ" checked /> Moderat activ</label>
+								<label class="chip"><input type="radio" name="activity" value="Foarte activ" /> Foarte activ</label>
+								<label class="chip"><input type="radio" name="activity" value="Extrem de activ" /> Extrem de activ</label>
+							</div>
+						</fieldset>
+
+						<label class="form-field">
+							<span class="label-text">CNP:</span>
+							<input type="text" name="cnp" value="506" />
+						</label>
+						<label class="form-field">
+							<span class="label-text">Email Address:</span>
+							<input type="email" name="email" />
+						</label>
+						<label class="form-field">
+							<span class="label-text">Localitatea:</span>
+							<input type="text" name="city" />
+						</label>
+						<label class="form-field">
+							<span class="label-text">Adresa:</span>
+							<input type="text" name="address" />
+						</label>
+						<label class="form-field">
+							<span class="label-text">Județ:</span>
+							<select name="county" value="Mures">
+								<option>Mureș</option>
+								<option>Cluj</option>
+								<option>Brașov</option>
+								<option>București</option>
+							</select>
+						</label>
+						<label class="form-field">
+							<span class="label-text">Telefon mobil:</span>
+							<input type="tel" name="phone" />
+						</label>
+					</div>
+				</section>
+
+				<!-- Date antropometrice -->
+				<section class="section-card">
+					<h3 class="section-title">📏 Date antropometrice</h3>
+					<div class="table-wrapper">
+						<table class="anthro-table">
+							<thead>
+								<tr>
+									<th></th>
+									<th>Inițiale</th>
+									<th>La 6 luni</th>
+									<th>La 12 luni</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="row-label">* Înălțimea (cm):</th>
+									<td><input type="number" step="1" value="175" required /></td>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">* Greutatea (kg):</th>
+									<td><input type="number" step="0.01" value="50.00" required /></td>
+									<td><input type="number" step="0.01" value="0.00" /></td>
+									<td><input type="number" step="0.01" value="0.00" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">* Circumferința abdominală (cm):</th>
+									<td><input type="number" step="1" value="0" required /></td>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Pliu cutanat (mm):</th>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Procent grăsime corporală (%):</th>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Masa musculară (%):</th>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Masa osoasă (%):</th>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Nivelul apei din corp (%):</th>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Grăsimea viscerală (%):</th>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+									<td><input type="number" step="0.1" value="0" /></td>
+								</tr>
+								<tr>
+									<th class="row-label">Rata metabolică bazală (kcal/zi):</th>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+									<td><input type="number" step="1" value="0" /></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<p class="notice">Obs: câmpurile marcate cu „*” sunt obligatorii.</p>
+
+				<div class="form-actions">
+					<button type="submit" class="submit_button">💾 Înregistrare</button>
+					<a href="index.html" class="secondary_button">⬅️ Înapoi</a>
+				</div>
+			</form>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+	<script src="config/ai-config.js"></script>
+	<script src="ai-assistant.js"></script>
+	<script src="edit-patient-script.js"></script>
+</body>
+</html>
+

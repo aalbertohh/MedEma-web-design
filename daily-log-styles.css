@@ -1,0 +1,84 @@
+/* Stiluri pentru Daily Log */
+
+body { background-color: #F9FAFB; }
+
+.dailylog-main {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 2rem;
+}
+
+#daily_log_card.card {
+	background-color: #fff;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	border-radius: 12px;
+	padding: 20px;
+	max-width: 520px;
+	width: 100%;
+	border: 3px solid var(--light-green);
+}
+
+.form_title {
+	font-family: 'Fredoka One', cursive;
+	margin-bottom: 1rem;
+}
+
+.daily-form .form-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	margin-bottom: 0.9rem;
+}
+
+.daily-form input,
+.daily-form textarea {
+	width: 100%;
+	padding: 10px;
+	border: 2px solid #ccc;
+	border-radius: 8px;
+	font-family: 'Comic Neue', cursive;
+}
+
+.daily-form input:focus,
+.daily-form textarea:focus {
+	border-color: var(--primary-green);
+	box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
+	outline: none;
+}
+
+.image-preview {
+	margin-top: 0.5rem;
+	width: 100%;
+	height: 160px;
+	border: 2px dashed #cbd5e1;
+	border-radius: 8px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: #94a3b8;
+	font-weight: 700;
+	background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #f1f5f9 10px, #f1f5f9 20px);
+}
+
+.form-actions { display: flex; gap: 0.75rem; }
+
+.save_button {
+	background-color: #3B82F6;
+	color: #fff;
+	border-radius: 9999px;
+	transition: transform 0.2s, background-color 0.2s;
+	border: none;
+	padding: 0.6rem 1.1rem;
+	cursor: pointer;
+}
+
+.save_button:hover { transform: scale(1.02); background-color: #2563EB; }
+
+.secondary_button { text-decoration: none; }
+
+@media (max-width: 480px) {
+	.dailylog-main { padding: 1rem; }
+	#daily_log_card.card { padding: 16px; }
+}
+
